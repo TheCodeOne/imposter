@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  imposter-game:
+    build: .
+    container_name: imposter-game
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.imposter.rule=Host(`imposter.kokkonias.de`)
+      - traefik.http.routers.imposter.entrypoints=web,websecure
+      - traefik.http.routers.imposter.tls.certresolver=le
+      - traefik.http.services.imposter.loadbalancer.server.port=3000
+    networks: [web]
+
+networks:
+  web:
+    external: true
